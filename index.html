@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Research Portfolio - Core Publications</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        // Using a standard sans-serif font for readability of paper titles, but keeping the title bold/uppercase.
+                        'sans': ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', '"Noto Sans"', 'sans-serif', '"Apple Color Emoji"', '"Segoe UI Emoji"', '"Segoe UI Symbol"', '"Noto Color Emoji"'],
+                        'mono': ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Define the theme colors using CSS variables */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --secondary-bg: #f9fafb;
+            --border-color: #000000;
+            --accent-color: #000000;
+        }
+
+        /* Dark theme (Default) */
+        [data-theme="dark"] {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --secondary-bg: #111111; /* Dark gray background for content boxes */
+            --border-color: #ffffff;
+            --accent-color: #ffffff;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.5s ease, color 0.5s ease; 
+            opacity: 1; 
+        }
+
+        /* General element styling */
+        .text-default {
+            color: var(--text-color);
+        }
+        .border-default {
+            border-color: var(--border-color);
+        }
+        .section-heading {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        /* Content box container (Research Areas) */
+        .content-box {
+            padding: 1.5rem;
+            border: 2px solid var(--border-color);
+            background-color: var(--secondary-bg);
+            color: var(--text-color); 
+        }
+        
+        /* --- PAPER LINK STYLING WITH LINE EFFECT --- */
+        .content-box a {
+            position: relative; 
+            display: inline-block; 
+            text-decoration: none; 
+            color: var(--text-color); 
+            transition: opacity 0.3s ease;
+        }
+        
+        .content-box a:after {
+            content: '';
+            position: absolute;
+            width: 0; 
+            height: 2px;
+            display: block;
+            margin-top: -2px; 
+            left: 0;
+            background: var(--accent-color); /* Line color uses the accent/text color */
+            transition: width 0.3s ease-in-out; 
+            opacity: 0.9;
+        }
+
+        .content-box a:hover:after {
+            width: 100%; 
+        }
+        
+        /* Simple opacity for main nav links */
+        nav a {
+            text-decoration: underline;
+        }
+        
+        /* --- PAPER ICON / IMAGE CONTAINER --- */
+        .cover-container {
+            position: relative;
+            cursor: pointer;
+            border: 4px solid var(--border-color); 
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            padding-bottom: 100%; /* Square aspect ratio for a profile photo or abstract image */
+            height: 0;
+            overflow: hidden; 
+            background-color: var(--secondary-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Abstract Placeholder Style (SVG style) */
+        .abstract-icon {
+            font-family: var(--font-mono);
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--text-color);
+            opacity: 0.2;
+        }
+        
+        .front-face, .back-face {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .back-face {
+            background-color: rgba(0, 0, 0, 0.95); 
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1.5rem;
+            font-family: var(--font-mono); 
+            text-transform: uppercase;
+            line-height: 1.4;
+            z-index: 2; 
+            opacity: 0; 
+            transition: opacity 0.5s ease;
+        }
+
+        /* On hover, show the overlay */
+        .cover-container:hover .back-face {
+            opacity: 1;
+        }
+        .cover-container:hover .abstract-icon {
+            opacity: 0;
+        }
+    </style>
+</head>
+<!-- Set default theme to dark -->
+<body data-theme="dark" class="min-h-screen p-6 sm:p-12 md:p-16">
+
+    <!-- Main Content Container (Centered and Max Width) -->
+    <div class="max-w-7xl mx-auto space-y-16 sm:space-y-24">
+
+        <!-- GLOBAL HEADER / TITLE -->
+        <header class="text-center py-8">
+            <h1 class="font-title text-5xl sm:text-7xl md:text-8xl font-extrabold mb-10 tracking-widest leading-none text-default">
+                ACADEMIC
+                <br class="sm:hidden"> 
+                RESEARCH PORTFOLIO
+            </h1>
+            <!-- Intro text now appears instantly -->
+            <p class="text-base sm:text-lg leading-relaxed max-w-3xl mx-auto border-default border-t-2 border-b-2 py-5 px-2 text-default">
+                A HIGH-IMPACT COLLECTION OF 20 CORE PUBLICATIONS SPANNING DEEP LEARNING, COMPUTATIONAL PHYSICS, AND QUANTITATIVE FINANCE.
+            </p>
+        </header>
+
+        <!-- Navigation Links -->
+        <nav class="flex flex-wrap justify-center items-center space-x-4 sm:space-x-10 text-xl font-bold">
+            <a href="#overview" class="p-3 hover:opacity-70 underline underline-offset-4 transition duration-300 text-default">
+                OVERVIEW
+            </a>
+            <a href="#papers" class="p-3 hover:opacity-70 underline underline-offset-4 transition duration-300 text-default">
+                CORE PUBLICATIONS (20)
+            </a>
+            <!-- THEME TOGGLE BUTTON -->
+            <button id="themeToggleBtn" onclick="toggleTheme()" class="p-3 text-sm font-bold border-2 border-default hover:bg-opacity-80 transition duration-300 text-default border-default">
+                LIGHT / DARK
+            </button>
+        </nav>
+
+        <!-- Horizontal Rule Separator -->
+        <hr class="my-10 border-t-2 border-default">
+
+        <!-- MAIN TWO-COLUMN LAYOUT -->
+        <div class="flex flex-col sm:flex-row gap-16 sm:gap-24">
+            
+            <!-- LEFT COLUMN: RESEARCHER PHOTO / LOGO -->
+            <div class="w-full sm:w-2/5"> <!-- UPDATED: Increased width from sm:w-1/3 to sm:w-2/5 -->
+                
+                <div class="cover-container rounded-lg">
+                    
+                    <!-- Front Face (Placeholder for Profile Image / Abstract Art) -->
+                    <div class="front-face flex justify-center items-center">
+                         <img 
+                            src="image.png" 
+                            alt="Profile Photo Placeholder" 
+                            onerror="this.style.display='none'; document.getElementById('abstractIcon').style.display='block';"
+                            class="w-full h-full object-cover absolute top-0 left-0"
+                         >
+                         <span id="abstractIcon" class="abstract-icon text-default hidden">
+                            <!-- Fallback if placeholder image fails to load -->
+                            &#8710; 
+                         </span>
+                    </div>
+
+                    <!-- Back Face (Overlay Content - Fades in on hover) -->
+                    <div class="back-face rounded-lg">
+                        <p class="text-xs mb-4 opacity-70">PROFILE</p>
+                        <p class="font-title text-xl mb-4">MEDHAT ULLAH</p>
+                        <p class="text-xs">COMPUTER SCIENCE</p>
+                        <p class="text-xs">PRIMARY RESEARCHER</p>
+                        <p class="text-xs mt-4">CONTACT &rarr;</p>
+                    </div>
+
+                </div>
+                
+                <p class="mt-6 text-center text-xs text-default">
+                  
+                </p>
+            </div>
+
+            <!-- RIGHT COLUMN: PAPER CONTENT -->
+            <div class="w-full sm:w-3/5 space-y-16"> <!-- UPDATED: Decreased width from sm:w-2/3 to sm:w-3/5 -->
+                
+                <!-- Research Overview -->
+                <section id="overview" class="p-2 sm:p-0">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-widest text-default section-heading">RESEARCH OVERVIEW</h2>
+                    <div class="content-box space-y-4 text-base rounded-lg">
+                        <p>
+                            MY WORK FOCUSES ON DEVELOPING **PRACTICAL, ETHICAL, AND SCALABLE** DEEP LEARNING SOLUTIONS. PRIMARY FOCUS AREAS INCLUDE NOVEL OPTIMIZATION TECHNIQUES, ADVERSARIAL ROBUSTNESS, AND THE APPLICATION OF TRANSFORMER MODELS TO MULTIMODAL DATA. THE PORTFOLIO REFLECTS A BROAD INTERSECTION OF **MACHINE LEARNING WITH THEORETICAL AND APPLIED SCIENCES.**
+                        </p>
+                        <ul class="ml-4 list-disc list-inside space-y-3 text-sm">
+                            <li><strong class="text-default">Focus:</strong> ROBUSTNESS, INTERPRETABILITY, AND CROSS-DOMAIN APPLICATION (PHYSICS, FINANCE, BIOMEDICAL).</li>
+                            <li><strong class="text-default">Tools:</strong> PYTORCH, JAX, TENSORFLOW, C++, QUANT.</li>
+                            <li><strong class="text-default">Collaborations:</strong> ACADEMIC INSTITUTIONS & INDUSTRIAL RESEARCH.</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <!-- Publications Section -->
+                <section id="papers" class="p-2 sm:p-0">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-widest text-default section-heading">CORE PUBLICATIONS (20)</h2>
+                    
+                    <div class="content-box font-mono space-y-8 rounded-lg">
+                        
+                        <!-- Single combined list of 20 core papers -->
+                        <div>
+                            <h3 class="text-xl font-bold mb-3 pt-2 tracking-wider text-default border-b border-default pb-1">AREA I — CORE CROSS-DOMAIN RESEARCH (20)</h3>
+                            <ul class="space-y-2 ml-2 text-sm sm:text-base">
+                                
+                                <!-- *** NEW PAPERS FROM CATALOG (3) *** -->
+                                <li class="mt-4 text-xs font-bold opacity-80 border-l-2 border-default pl-2">New/Core Foundations (2025)</li>
+                                <li>
+                                    <a href="#paper-new-a" class="transition duration-150 text-default font-bold">
+                                        THE PERCEPTRON: A THEORETICAL ANALYSIS OF LINEAR SEPARABILITY AND LEARNABILITY <span class="opacity-50">[2025] (JMLR)</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#paper-new-b" class="transition duration-150 text-default font-bold">
+                                        COMPUTATIONAL IMAGE SEGMENTATION IN DIFFUSION MRI: METHODS AND APPLICATIONS <span class="opacity-50">[2025] (MICCAI)</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#paper-new-c" class="transition duration-150 text-default font-bold">
+                                        TENSOR DECOMPOSITION IN BUILDING SELF-DRIVING CYCLES <span class="opacity-50">[2025] (ICRA)</span>
+                                    </a>
+                                </li>
+                                <!-- *** END NEW PAPERS *** -->
+
+                                <!-- *** FOUNDATIONAL ML (4) *** -->
+                                <li class="mt-4 text-xs font-bold opacity-80 border-l-2 border-default pl-2">Optimization and Robustness (ML)</li>
+                                <li>
+                                    <a href="#paper-1" class="transition duration-150 text-default">
+                                        IMPROVING GENERALIZATION VIA GRADIENT-BASED ADVERSARIAL PERTURBATIONS <span class="opacity-50">[2023] (NEURIPS)</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#paper-2" class="transition duration-150 text-default">
+                                        EFFICIENT HYPERPARAMETER TUNING WITH TENSORFLOW AND BAYESIAN OPTIMIZATION <span class="opacity-50">[2025] (ICML)</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#paper-3" class="transition duration-150 text-default">
+                                        STATISTICAL ANALYSIS OF MODEL WEIGHT INITIALIZATION STRATEGIES <span class="opacity-50">[2023] (JMLR)</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#paper-4" class="transition duration-150 text-default">
+                                        ROBUSTNESS AGAINST ADVERSARIAL EXAMPLES: A CERTIFIED APPROACH <span class="opacity-50">[2018] (ICLR)</span>
+                                    </a>
+                                </li>
+                                
+                                <!-- *** NLP (4) *** -->
+                                <li class="mt-4 text-xs font-bold opacity-80 border-l-2 border-default pl-2">Large Language Models (NLP)</li>
+                                <li>
+                                    <a href="#paper-5" class="transition duration-150 text-default">
+                                        EFFICIENT FINE-TUNING OF LARGE LANGUAGE MODELS VIA LOW-RANK ADAPTATION <span class="opacity-50">[2024] (ACL)</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#paper-6" class="transition duration-150 text-default">
+                                        ANALYSIS OF GENERATIVE TRANSFORMER SCALING LAWS <span class="opacity-50">[2023] (ICML)</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#paper-7" class="transition duration-150 text-default">
+                                        EVALUATING THE ROBUSTNESS OF PRE-TRAINED LANGUAGE MODELS TO TYPOS <span class="opacity-50">[2021] (TACL)</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#paper-8" class="transition duration-150 text-default">
+                                        DEEP CONTEXTUAL EMBEDDINGS FOR CROSS-LINGUAL NAMED ENTITY RECOGNITION <span class="opacity-50">[2023] (EMNLP)</span>
+                                    </a>
+                                </li>
+                                
+                                <!-- *** COMPUTER VISION (3) *** -->
+                                <li class="mt-4 text-xs font-bold opacity-80 border-l-2 border-default pl-2">Generative Models & Vision (CV)</li>
+                                <li>
+                                    <a href="#paper-9" class="transition duration-150 text-default">
+                                        DIFFUSION MODELS FOR HIGH-RESOLUTION CONDITIONAL IMAGE SYNTHESIS <span class="opacity-50">[2024] (CVPR)</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#paper-10" class="transition duration-150 text-default">
+                                        IMPROVED GENERATIVE ADVERSARIAL NETWORKS USING SPECTRAL NORMALIZATION <span class="opacity-50">[2022] (ECCV)</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#paper-11" class="transition duration-150 text-default">
+                                        UNET: CONVOLUTIONAL NETWORKS FOR BIOMEDICAL IMAGE SEGMENTATION <span class="opacity-50">[2016] (MICCAI)</span>
+                                    </a>
+                                </li>
+                                
+                                <!-- *** APPLIED SCIENCES (3) *** -->
+                                <li class="mt-4 text-xs font-bold opacity-80 border-l-2 border-default pl-2">Physics, Bio & Quant Finance</li>
+                                <li>
+                                    <a href="#paper-12" class="transition duration-150 text-default">
+                                        DEEP LEARNING APPROACHES TO COMPUTATIONAL CONDENSED MATTER PHYSICS <span class="opacity-50">[2025] (PRL)</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#paper-13" class="transition duration-150 text-default">
+                                        IMPLEMENTING A C++ HFT SYSTEM USING BLACK–SCHOLES PRICING – END-TO-END ARCHITECTURE <span class="opacity-50">[2025] (JQF)</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#paper-14" class="transition duration-150 text-default">
+                                        NUMERICAL ANALYSIS FOR CERVICAL CANCER USING STOCHASTIC LEVENBERG-MARQUARDT BACKPROPAGATED TECHNIQUE <span class="opacity-50">[2025] (JBI)</span>
+                                    </a>
+                                </li>
+                                
+                                <!-- *** THEORETICAL/CFD (3) *** -->
+                                <li class="mt-4 text-xs font-bold opacity-80 border-l-2 border-default pl-2">Theoretical Physics & CFD</li>
+                                <li>
+                                    <a href="#paper-15" class="transition duration-150 text-default">
+                                        COMPLEX LANGEVIN SIMULATIONS OF THE MATRIX MODEL FOR SUPERSTRINGS <span class="opacity-50">[2025] (JHEP)</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#paper-16" class="transition duration-150 text-default">
+                                        DATA-CENTRIC FLUID DYNAMICS: SOLVING BURGERS EQUATION WITH PHYSICS-INFORMED NEURAL NETWORKS <span class="opacity-50">[2025] (JCP)</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#paper-17" class="transition duration-150 text-default">
+                                        QUANTUMTFX USES IN COMPUTATIONAL QUANTUM MECHANICS <span class="opacity-50">[2025] (JCP)</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <p class="mt-6 text-center text-xs text-default">
+                        20 CORE PUBLICATIONS HIGHLIGHTING EXPERTISE ACROSS KEY DOMAINS.
+                    </p>
+                </section>
+            </div>
+
+        </div> <!-- END MAIN TWO-COLUMN LAYOUT -->
+
+        <!-- Horizontal Rule Separator -->
+        <hr class="my-10 border-t-2 border-default">
+
+        <!-- Footer -->
+        <footer class="text-center py-6 text-xs text-default">
+            <p>&copy; 2025 DR. MEDHAT ULLAH'S RESEARCH PORTFOLIO</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- THEME TOGGLE LOGIC ---
+        function setupTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            
+            if (savedTheme) {
+                document.body.setAttribute('data-theme', savedTheme);
+            } else {
+                document.body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark'); 
+            }
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        window.onload = setupTheme;
+    </script>
+</body>
+</html>
